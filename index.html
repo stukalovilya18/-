@@ -4,17 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Учебная страница по русскому языку как иностранному. Отчёт об экскурсии в музей. ТРКИ-I (B1).">
-<title>Отчёт об экскурсии — РКИ</title>
+<meta name="description" content="Интерактивный материал по русскому языку как иностранному. ТРКИ-II (B2).">
+<title>Отчёт об экскурсии в музей | РКИ</title>
 
 <style>
 :root {
-    --black: #111111;
+    --black: #111;
     --dark: #292929;
-    --gray: #777777;
-    --light-gray: #dedede;
+    --gray: #777;
+    --mid: #aaa;
+    --line: #dedede;
     --paper: #f5f5f3;
-    --white: #ffffff;
+    --white: #fff;
+    --green: #355d43;
+    --red: #943d3d;
 }
 
 * {
@@ -30,14 +33,19 @@ html {
 body {
     background: var(--paper);
     color: var(--black);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Gilroy", "Arial", sans-serif;
     line-height: 1.75;
 }
 
+button, input {
+    font: inherit;
+}
+
 button {
-    font-family: inherit;
     cursor: pointer;
 }
+
+/* HEADER */
 
 header {
     background: var(--black);
@@ -49,10 +57,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
     border-bottom: 1px solid #555;
-    padding-bottom: 17px;
-    margin-bottom: 45px;
-    font-family: Arial, sans-serif;
+    padding-bottom: 18px;
+    margin-bottom: 48px;
     font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -65,19 +74,50 @@ header {
 }
 
 header h1 {
-    font-size: clamp(35px, 6vw, 68px);
+    font-size: clamp(36px, 6vw, 70px);
     line-height: 1.12;
-    font-weight: normal;
-    max-width: 800px;
+    font-weight: 600;
+    max-width: 850px;
     margin-bottom: 22px;
 }
 
-header p {
-    color: #bcbcbc;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
+header .subtitle {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header .description {
+    margin-top: 30px;
+    color: #ccc;
+    font-size: 15px;
+    max-width: 600px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #e9e9e7;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 12px;
+}
+
+nav a {
+    color: var(--black);
+    text-decoration: none;
+    text-transform: uppercase;
     letter-spacing: 1px;
 }
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* MAIN */
 
 main {
     max-width: 1050px;
@@ -85,41 +125,96 @@ main {
     padding: 65px 35px;
 }
 
+section {
+    margin-bottom: 75px;
+}
+
 .section-label {
-    font-family: Arial, sans-serif;
     color: var(--gray);
     font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 h2 {
-    font-size: 29px;
-    font-weight: normal;
+    font-size: 30px;
+    font-weight: 500;
     margin-bottom: 30px;
 }
 
+h3 {
+    font-weight: 500;
+}
+
+/* VOCABULARY - NOW FIRST */
+
+.vocabulary-section {
+    margin-bottom: 85px;
+}
+
+.vocabulary-note {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.vocabulary {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 25px 35px;
+}
+
+.vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 45px;
+}
+
+.word {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+}
+
+.word strong {
+    font-weight: 500;
+}
+
+.word span {
+    color: var(--gray);
+    font-size: 13px;
+    text-align: right;
+}
+
+/* ORIGINAL TEXT */
+
 .text-section {
-    max-width: 820px;
-    margin: 0 auto 65px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .original {
     background: var(--white);
     padding: 45px clamp(22px, 6vw, 65px);
-    border: 1px solid var(--light-gray);
+    border: 1px solid var(--line);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
-    line-height: 1.9;
+    line-height: 1.95;
 }
 
 .original h3 {
     text-align: center;
-    font-size: 23px;
+    font-size: 22px;
     margin-bottom: 35px;
-    font-weight: normal;
-    text-transform: uppercase;
     letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .original p {
@@ -130,41 +225,88 @@ h2 {
 .original .signature {
     display: flex;
     justify-content: space-between;
+    gap: 15px;
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid var(--light-gray);
+    border-top: 1px solid var(--line);
     font-size: 15px;
     text-indent: 0;
 }
 
-.b2 {
+/* INTERACTIVE VOCABULARY */
+
+.vocab-word {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 5px;
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
     position: relative;
 }
 
-.b2:hover {
+.vocab-word:hover {
     background: #e8e8e8;
+}
+
+.word-popup {
+    display: none;
+    background: var(--black);
+    color: white;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.word-popup.show {
+    display: block;
+}
+
+.word-popup strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 17px;
 }
 
 .hint {
     color: var(--gray);
-    font-family: Arial, sans-serif;
     font-size: 12px;
-    margin-top: 18px;
+    margin: 17px 0;
 }
+
+/* BUTTONS */
+
+.control {
+    background: var(--black);
+    color: white;
+    border: 1px solid var(--black);
+    padding: 12px 23px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.control:hover {
+    background: white;
+    color: black;
+}
+
+.secondary {
+    background: white;
+    color: black;
+}
+
+/* TRANSLATION */
 
 .translation {
     display: none;
-    background: var(--white);
-    border: 1px solid var(--light-gray);
+    background: white;
+    border: 1px solid var(--line);
     padding: 35px;
     margin-top: 20px;
-    font-family: Arial, sans-serif;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.9;
     color: #444;
 }
 
@@ -172,72 +314,26 @@ h2 {
     display: block;
 }
 
-.translation p {
-    margin-bottom: 15px;
-}
-
 .translation h3 {
-    font-size: 16px;
+    font-size: 18px;
+    color: black;
     margin-bottom: 20px;
 }
 
-.control {
-    background: var(--black);
-    color: white;
-    border: none;
-    padding: 12px 23px;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: .2s;
+.translation p {
+    margin-bottom: 17px;
 }
 
-.control:hover {
-    background: #555;
-}
-
-.vocabulary {
-    border-top: 1px solid var(--light-gray);
-    border-bottom: 1px solid var(--light-gray);
-    padding: 35px 0;
-    margin-bottom: 65px;
-}
-
-.vocabulary-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 40px;
-}
-
-.word {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--light-gray);
-    font-size: 15px;
-}
-
-.word strong {
-    font-weight: normal;
-}
-
-.word span {
-    color: var(--gray);
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    text-align: right;
-}
+/* EXERCISES */
 
 .exercise {
     background: white;
-    border: 1px solid var(--light-gray);
+    border: 1px solid var(--line);
     padding: 35px;
     margin-bottom: 25px;
 }
 
 .exercise-number {
-    font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 2px;
     color: var(--gray);
@@ -245,9 +341,14 @@ h2 {
 }
 
 .exercise h3 {
-    font-size: 21px;
-    font-weight: normal;
-    margin-bottom: 20px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.exercise-intro {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 25px;
 }
 
 .question {
@@ -262,14 +363,13 @@ h2 {
 
 .answers {
     display: grid;
-    gap: 9px;
+    gap: 10px;
 }
 
 .answers label {
     display: flex;
     gap: 10px;
-    align-items: center;
-    font-family: Arial, sans-serif;
+    align-items: flex-start;
     font-size: 14px;
     cursor: pointer;
 }
@@ -278,20 +378,20 @@ h2 {
     accent-color: black;
     width: 15px;
     height: 15px;
+    margin-top: 5px;
 }
 
 .feedback {
-    font-family: Arial, sans-serif;
     font-size: 13px;
     margin-top: 10px;
 }
 
 .correct {
-    color: #287044;
+    color: var(--green);
 }
 
 .incorrect {
-    color: #9c3434;
+    color: var(--red);
 }
 
 .input-answer {
@@ -312,12 +412,19 @@ h2 {
     margin-top: 25px;
 }
 
+.exercise-result {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* FINAL RESULT */
+
 .result {
     display: none;
     background: var(--black);
     color: white;
-    padding: 30px;
-    margin-top: 30px;
+    padding: 35px;
+    margin-top: 35px;
     text-align: center;
 }
 
@@ -327,30 +434,43 @@ h2 {
 
 .result strong {
     display: block;
-    font-size: 35px;
+    font-size: 45px;
     font-weight: normal;
-    margin: 10px;
+    margin: 15px;
 }
+
+.result p {
+    color: #ccc;
+}
+
+/* FOOTER */
 
 footer {
     background: var(--black);
     color: #aaa;
     padding: 35px 8%;
-    font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 2px;
     display: flex;
     justify-content: space-between;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
+/* MOBILE */
+
 @media(max-width: 650px) {
+
     header {
         padding: 35px 7%;
     }
 
     .topline {
-        flex-wrap: wrap;
+        margin-bottom: 35px;
+    }
+
+    nav {
+        padding: 15px 7%;
         gap: 15px;
     }
 
@@ -363,8 +483,21 @@ footer {
         font-size: 15px;
     }
 
+    .original .signature {
+        flex-direction: column;
+        gap: 10px;
+    }
+
     .vocabulary-grid {
         grid-template-columns: 1fr;
+    }
+
+    .vocabulary {
+        padding: 20px;
+    }
+
+    .word {
+        flex-wrap: wrap;
     }
 
     .exercise {
@@ -374,35 +507,137 @@ footer {
     footer {
         flex-direction: column;
     }
-
-    .original .signature {
-        flex-direction: column;
-        gap: 10px;
-    }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <div class="topline">
         <span>Русский язык как иностранный</span>
-        <span class="level">ТРКИ-I · B1</span>
+        <span class="level">ТРКИ-II · B2</span>
     </div>
 
     <h1>Отчёт об экскурсии в музей</h1>
 
-    <p>ЧТЕНИЕ · ЛЕКСИКА · ГРАММАТИКА · ПОНИМАНИЕ ТЕКСТА</p>
+    <div class="subtitle">
+        ЧТЕНИЕ · ЛЕКСИКА · ГРАММАТИКА · ПОНИМАНИЕ ТЕКСТА
+    </div>
+
+    <p class="description">
+        Работа с аутентичным текстом из учебного пособия
+        «В мире людей». Выпуск 3. Часть 1.
+    </p>
+
 </header>
+
+<nav>
+    <a href="#vocabulary">Лексика</a>
+    <a href="#text">Текст</a>
+    <a href="#exercises">Упражнения</a>
+</nav>
 
 <main>
 
-<!-- ORIGINAL TEXT -->
+<!-- 01 VOCABULARY -->
 
-<section class="text-section">
-    <div class="section-label">01 / Текст</div>
-    <h2>Оригинал</h2>
+<section class="vocabulary-section" id="vocabulary">
+
+    <div class="section-label">01 / Лексика</div>
+
+    <h2>Слова и выражения для изучения</h2>
+
+    <p class="vocabulary-note">
+        Подборка языковых единиц из текста для активного изучения.
+        Это тематическая подборка, а не официальный список слов уровня B2.
+    </p>
+
+    <div class="vocabulary">
+
+        <div class="vocabulary-grid">
+
+            <div class="word">
+                <strong>Познавательный</strong>
+                <span>educational; informative</span>
+            </div>
+
+            <div class="word">
+                <strong>Основываться</strong>
+                <span>to be founded</span>
+            </div>
+
+            <div class="word">
+                <strong>С любопытством</strong>
+                <span>with curiosity</span>
+            </div>
+
+            <div class="word">
+                <strong>Посвящённый</strong>
+                <span>dedicated to</span>
+            </div>
+
+            <div class="word">
+                <strong>Награждённый</strong>
+                <span>awarded; decorated</span>
+            </div>
+
+            <div class="word">
+                <strong>Благодарственное письмо</strong>
+                <span>letter of gratitude</span>
+            </div>
+
+            <div class="word">
+                <strong>Располагаться</strong>
+                <span>to be located</span>
+            </div>
+
+            <div class="word">
+                <strong>Сочетать в себе</strong>
+                <span>to combine; to incorporate</span>
+            </div>
+
+            <div class="word">
+                <strong>Многообразие</strong>
+                <span>variety; diversity</span>
+            </div>
+
+            <div class="word">
+                <strong>Быть в восторге</strong>
+                <span>to be delighted</span>
+            </div>
+
+            <div class="word">
+                <strong>Впечатление</strong>
+                <span>impression</span>
+            </div>
+
+            <div class="word">
+                <strong>По окончании</strong>
+                <span>at the end of</span>
+            </div>
+
+            <div class="word">
+                <strong>Подробный</strong>
+                <span>detailed; thorough</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 02 ORIGINAL TEXT -->
+
+<section class="text-section" id="text">
+
+    <div class="section-label">02 / Чтение</div>
+
+    <h2>Оригинальный текст</h2>
 
     <div class="original">
 
@@ -411,174 +646,179 @@ footer {
         <p>
             30 января учащиеся Козельской школы-интерната —
             члены клуба «От сердца к сердцу» совершили экскурсию
-            в <span class="b2" data-translation="local history museum">краеведческий музей</span>.
-            Для детей была проведена очень интересная и познавательная
-            экскурсия по залу музея с различными
-            <span class="b2" data-translation="exhibitions">экспозициями</span>,
-            которые помогли понять и увидеть быт наших
-            <span class="b2" data-translation="ancestors">предков</span>.
-            Как благодаря их труду основывался и развивался наш город.
+            в Краеведческий музей. Для детей была проведена очень
+            <span class="vocab-word"
+            data-translation="Educational; informative"
+            data-note="Познавательный — дающий новые знания, расширяющий кругозор.">
+            познавательная</span>
+            экскурсия по залу музея с разными экспозициями,
+            которые помогли понять и увидеть быт наших предков.
+            Как благодаря их труду
+            <span class="vocab-word"
+            data-translation="Was founded; was established"
+            data-note="Основываться — возникать, создаваться.">
+            основывался</span>
+            и развивался наш город.
         </p>
 
         <p>
-            Учащиеся с удовольствием слушали и с любопытством
+            Учащиеся с удовольствием слушали и
+            <span class="vocab-word"
+            data-translation="With curiosity"
+            data-note="С любопытством — с интересом, желанием узнать что-либо.">
+            с любопытством</span>
             рассматривали экспонаты. Особенно ребятам понравился
-            зал «Боевой славы», посвящённый Великой Отечественной
-            войне. В этом зале были представлены фотопортреты
-            ветеранов войны, списки награждённых орденами и медалями.
-            В витринах — награды и наградные удостоверения,
-            благодарственные письма, <span class="b2" data-translation="front-line correspondence">фронтовая переписка</span>,
-            личные вещи участников войны, макеты оружия.
+            зал «Боевой славы»,
+            <span class="vocab-word"
+            data-translation="Dedicated to"
+            data-note="Посвящённый чему-либо — связанный с определённой темой или событием.">
+            посвящённый</span>
+            Великой Отечественной войне. В этом зале были представлены
+            фотопортреты ветеранов войны, списки
+            <span class="vocab-word"
+            data-translation="Those awarded; decorated"
+            data-note="Награждённый — получивший награду за заслуги или достижения.">
+            награждённых</span>
+            орденами и медалями. В витринах — награды и наградные
+            удостоверения, благодарственные письма, фронтовая
+            переписка, личные вещи участников войны, макеты оружия.
         </p>
 
         <p>
-            Ещё всем понравился зал, где располагалась выставка
-            по <span class="b2" data-translation="decorative arts and crafts">декоративному творчеству</span>.
-            На ней были представлены работы жителей нашего города.
-            Работы сочетали в себе многообразие различных техник:
-            вышивка, <span class="b2" data-translation="patchwork mosaic">лоскутная мозаика</span>,
-            мягкая игрушка, <span class="b2" data-translation="beadwork">бисероплетение</span>,
-            керамика и многое другое.
+            Ещё всем понравился зал, где
+            <span class="vocab-word"
+            data-translation="Was located"
+            data-note="Располагаться — находиться в определённом месте.">
+            располагалась</span>
+            выставка по декоративному творчеству. На ней были
+            представлены работы жителей нашего города. Работы
+            <span class="vocab-word"
+            data-translation="Combined; incorporated"
+            data-note="Сочетать в себе — объединять несколько качеств, элементов или особенностей.">
+            сочетали в себе</span>
+            <span class="vocab-word"
+            data-translation="Variety; diversity"
+            data-note="Многообразие — большое количество различных видов, форм или вариантов чего-либо.">
+            многообразие</span>
+            разных техник: вышивка, лоскутная мозаика, мягкая
+            игрушка, бисероплетение, керамика и многое другое.
         </p>
 
         <p>
-            Дети были в восторге от посещения музея. Осталось много
-            впечатлений от увиденных экспонатов. По окончании экскурсии
-            дети поблагодарили экскурсовода за подробный рассказ
-            о выставочных работах.
+            Дети были
+            <span class="vocab-word"
+            data-translation="Delighted; thrilled"
+            data-note="Быть в восторге — испытывать сильную радость, восхищение.">
+            в восторге</span>
+            от посещения музея. Осталось много
+            <span class="vocab-word"
+            data-translation="Impressions"
+            data-note="Впечатление — чувство или мнение, которое возникает после знакомства с чем-либо.">
+            впечатлений</span>
+            от увиденных экспонатов.
+            <span class="vocab-word"
+            data-translation="At the end of; upon completion"
+            data-note="По окончании — после завершения какого-либо события или действия.">
+            По окончании</span>
+            экскурсии дети поблагодарили экскурсовода за
+            <span class="vocab-word"
+            data-translation="Detailed; thorough"
+            data-note="Подробный — содержащий много деталей, обстоятельный.">
+            подробный</span>
+            рассказ о выставочных работах.
         </p>
 
         <div class="signature">
             <span>Зав. учебной частью</span>
-            <span>М.Д. Терехова</span>
+            <span>М.Л. Терехова</span>
         </div>
 
     </div>
 
-    <p class="hint">
-        Нажмите на подчёркнутые слова, чтобы увидеть их перевод на английский язык.
-    </p>
+    <div class="hint">
+        Нажмите на подчёркнутые слова и выражения,
+        чтобы увидеть перевод и пояснение.
+    </div>
+
+    <div class="word-popup" id="wordPopup">
+        <strong id="popupWord"></strong>
+        <div id="popupTranslation"></div>
+        <div id="popupNote"></div>
+    </div>
 
     <button class="control" onclick="toggleTranslation()">
         Показать / скрыть перевод
     </button>
 
     <div class="translation" id="fullTranslation">
+
         <h3>English translation</h3>
 
         <p>
             On January 30, students of the Kozelsk boarding school,
             members of the club "From Heart to Heart", went on an
-            excursion to the local history museum. The children were
-            given a very interesting and educational tour of the museum
-            halls with various exhibitions that helped them understand
-            and see the everyday life of our ancestors, as well as how
-            our city was founded and developed thanks to their work.
+            excursion to the Local History Museum. The children were
+            given a very interesting and educational tour of the
+            museum halls, featuring various exhibitions that helped
+            them understand and see the everyday life of their
+            ancestors, and learn how our city was founded and
+            developed thanks to their work.
         </p>
 
         <p>
-            The students listened with pleasure and examined the exhibits
-            with curiosity. The Hall of Military Glory, dedicated to the
-            Great Patriotic War, was especially popular with the children.
-            The hall displayed photographic portraits of war veterans
-            and lists of people awarded orders and medals. The display
-            cases contained awards and award certificates, letters of
-            gratitude, front-line correspondence, personal belongings
-            of war participants, and weapon models.
+            The students listened with pleasure and examined the
+            exhibits with curiosity. The children especially liked
+            the Hall of Military Glory, dedicated to the Great
+            Patriotic War. The hall displayed photographic portraits
+            of war veterans and lists of people who had been awarded
+            orders and medals. The display cases contained awards
+            and award certificates, letters of gratitude, front-line
+            correspondence, personal belongings of war participants,
+            and weapon models.
         </p>
 
         <p>
-            Everyone also enjoyed the hall where an exhibition of
-            decorative arts and crafts was located. It featured works
-            created by residents of our city. These works combined
-            a variety of techniques: embroidery, patchwork mosaic,
-            soft toys, beadwork, ceramics, and much more.
+            Everyone also liked the hall where an exhibition of
+            decorative arts and crafts was located. It featured
+            works created by residents of our city. The works
+            combined a variety of different techniques: embroidery,
+            patchwork mosaic, soft toys, beadwork, ceramics, and
+            much more.
         </p>
 
         <p>
-            The children were delighted with their visit to the museum.
-            They left with many impressions of the exhibits they had seen.
-            At the end of the excursion, the children thanked the guide
-            for the detailed explanation of the exhibition works.
+            The children were delighted with their visit to the
+            museum. They were left with many impressions of the
+            exhibits they had seen. At the end of the excursion,
+            the children thanked the guide for the detailed
+            presentation of the exhibition works.
         </p>
+
     </div>
+
 </section>
 
 
-<!-- VOCABULARY -->
+<!-- 03 EXERCISES -->
 
-<section class="vocabulary">
-    <div class="section-label">02 / Лексика</div>
-    <h2>Слова и выражения</h2>
+<section id="exercises">
 
-    <div class="vocabulary-grid">
-
-        <div class="word">
-            <strong>Краеведческий музей</strong>
-            <span>local history museum</span>
-        </div>
-
-        <div class="word">
-            <strong>Экспозиция</strong>
-            <span>exhibition</span>
-        </div>
-
-        <div class="word">
-            <strong>Предки</strong>
-            <span>ancestors</span>
-        </div>
-
-        <div class="word">
-            <strong>Фронтовая переписка</strong>
-            <span>front-line correspondence</span>
-        </div>
-
-        <div class="word">
-            <strong>Декоративное творчество</strong>
-            <span>decorative arts and crafts</span>
-        </div>
-
-        <div class="word">
-            <strong>Лоскутная мозаика</strong>
-            <span>patchwork mosaic</span>
-        </div>
-
-        <div class="word">
-            <strong>Бисероплетение</strong>
-            <span>beadwork</span>
-        </div>
-
-        <div class="word">
-            <strong>Экспонат</strong>
-            <span>museum exhibit</span>
-        </div>
-
-        <div class="word">
-            <strong>Быть в восторге</strong>
-            <span>to be delighted</span>
-        </div>
-
-        <div class="word">
-            <strong>Благодарить</strong>
-            <span>to thank</span>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- EXERCISES -->
-
-<section>
     <div class="section-label">03 / Практика</div>
+
     <h2>Упражнения</h2>
+
 
     <!-- EXERCISE 1 -->
 
     <div class="exercise" id="exercise1">
+
         <div class="exercise-number">EXERCISE 01</div>
+
         <h3>Понимание текста</h3>
-        <p>Выберите правильный ответ.</p>
+
+        <p class="exercise-intro">
+            Прочитайте вопросы и выберите правильный вариант ответа.
+        </p>
 
         <div class="question" data-correct="b">
             <p>1. Когда состоялась экскурсия?</p>
@@ -635,16 +875,23 @@ footer {
                 Проверить ответы
             </button>
         </div>
-        <div class="feedback" id="result1"></div>
+
+        <div class="exercise-result" id="result1"></div>
+
     </div>
 
 
     <!-- EXERCISE 2 -->
 
     <div class="exercise" id="exercise2">
+
         <div class="exercise-number">EXERCISE 02</div>
+
         <h3>Лексика</h3>
-        <p>Выберите слово, которое подходит по смыслу.</p>
+
+        <p class="exercise-intro">
+            Выберите слово или выражение, которое подходит по смыслу.
+        </p>
 
         <div class="question" data-correct="a">
             <p>1. Люди, которые жили много поколений назад, — это...</p>
@@ -691,16 +938,23 @@ footer {
                 Проверить ответы
             </button>
         </div>
-        <div class="feedback" id="result2"></div>
+
+        <div class="exercise-result" id="result2"></div>
+
     </div>
 
 
     <!-- EXERCISE 3 -->
 
     <div class="exercise" id="exercise3">
+
         <div class="exercise-number">EXERCISE 03</div>
+
         <h3>Грамматика</h3>
-        <p>Выберите правильную грамматическую форму.</p>
+
+        <p class="exercise-intro">
+            Выберите правильную грамматическую форму.
+        </p>
 
         <div class="question" data-correct="b">
             <p>1. Дети с удовольствием ... экспонаты.</p>
@@ -732,12 +986,12 @@ footer {
             <div class="feedback"></div>
         </div>
 
-        <div class="question" data-correct="b">
-            <p>4. Работы сочетали в себе ... различных техник.</p>
+        <div class="question" data-correct="a">
+            <p>4. В работах было представлено ... разных техник.</p>
             <div class="answers">
                 <label><input type="radio" name="q13" value="a"> многообразие</label>
-                <label><input type="radio" name="q13" value="b"> многообразие</label>
-                <label><input type="radio" name="q13" value="c"> многообразием</label>
+                <label><input type="radio" name="q13" value="b"> многообразием</label>
+                <label><input type="radio" name="q13" value="c"> многообразии</label>
             </div>
             <div class="feedback"></div>
         </div>
@@ -747,16 +1001,23 @@ footer {
                 Проверить ответы
             </button>
         </div>
-        <div class="feedback" id="result3"></div>
+
+        <div class="exercise-result" id="result3"></div>
+
     </div>
 
 
     <!-- EXERCISE 4 -->
 
     <div class="exercise" id="exercise4">
+
         <div class="exercise-number">EXERCISE 04</div>
+
         <h3>Работа с текстом</h3>
-        <p>Вставьте пропущенное слово.</p>
+
+        <p class="exercise-intro">
+            Вставьте пропущенное слово в правильной грамматической форме.
+        </p>
 
         <div class="question" data-answer="экскурсовода">
             <p>1. Дети поблагодарили ... за подробный рассказ.</p>
@@ -787,70 +1048,130 @@ footer {
                 Проверить ответы
             </button>
         </div>
-        <div class="feedback" id="result4"></div>
+
+        <div class="exercise-result" id="result4"></div>
+
+    </div>
+
+
+    <!-- FINAL RESULT -->
+
+    <div class="result" id="finalResult">
+
+        <div class="section-label" style="color:#aaa">
+            Итоговый результат
+        </div>
+
+        <strong id="finalScore">0 / 17</strong>
+
+        <p id="finalMessage"></p>
+
+        <br>
+
+        <button class="control secondary" onclick="resetExercises()">
+            Пройти заново
+        </button>
+
     </div>
 
 </section>
 
-<div class="result" id="finalResult">
-    <div class="section-label" style="color:#aaa">Итоговый результат</div>
-    <strong id="finalScore">0 / 18</strong>
-    <p id="finalMessage"></p>
-    <br>
-    <button class="control" onclick="resetExercises()">
-        Пройти заново
-    </button>
-</div>
-
 </main>
+
 
 <footer>
     <span>РУССКИЙ ЯЗЫК КАК ИНОСТРАННЫЙ</span>
-    <span>ТРКИ-I · B1</span>
+    <span>ТРКИ-II · B2</span>
     <span>ЧТЕНИЕ И ПРАКТИКА</span>
 </footer>
 
 
 <script>
 
-// Перевод отдельных слов по нажатию
+// =====================================
+// 1. INTERACTIVE VOCABULARY
+// =====================================
 
-document.querySelectorAll('.b2').forEach(word => {
+const vocabularyWords = document.querySelectorAll('.vocab-word');
+
+const popup = document.getElementById('wordPopup');
+const popupWord = document.getElementById('popupWord');
+const popupTranslation = document.getElementById('popupTranslation');
+const popupNote = document.getElementById('popupNote');
+
+vocabularyWords.forEach(word => {
+
     word.addEventListener('click', () => {
-        const old = document.getElementById('wordTranslation');
-        if (old) old.remove();
 
-        const box = document.createElement('div');
-        box.id = 'wordTranslation';
-        box.className = 'hint';
-        box.textContent = 'English: ' + word.dataset.translation;
+        const isSame =
+            popup.classList.contains('show') &&
+            popupWord.textContent === word.textContent;
 
-        word.insertAdjacentElement('afterend', box);
+        if (isSame) {
+            popup.classList.remove('show');
+            return;
+        }
+
+        popupWord.textContent = word.textContent;
+
+        // Translation without the "English:" label
+        popupTranslation.textContent = word.dataset.translation;
+
+        popupNote.textContent = word.dataset.note;
+
+        popup.classList.add('show');
+
+        popup.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+        });
+
     });
+
 });
 
 
-// Полный перевод
+// =====================================
+// 2. FULL TEXT TRANSLATION
+// =====================================
 
 function toggleTranslation() {
+
     document.getElementById('fullTranslation')
         .classList.toggle('show');
+
 }
 
 
-// Проверка упражнений
+// =====================================
+// 3. EXERCISE SCORES
+// =====================================
 
 const exerciseScores = {};
 
+const exerciseTotals = {
+    exercise1: 5,
+    exercise2: 4,
+    exercise3: 4,
+    exercise4: 4
+};
+
+
+// =====================================
+// 4. CHECK EXERCISES
+// =====================================
+
 function checkExercise(id) {
+
     const section = document.getElementById(id);
     const questions = section.querySelectorAll('.question');
 
     let score = 0;
-    let total = questions.length;
 
     questions.forEach(question => {
+
         const feedback = question.querySelector('.feedback');
+
         feedback.className = 'feedback';
 
         const radio = question.querySelector('input[type="radio"]');
@@ -859,37 +1180,59 @@ function checkExercise(id) {
         let correct = false;
 
         if (radio) {
-            const selected = question.querySelector('input[type="radio"]:checked');
+
+            const selected =
+                question.querySelector('input[type="radio"]:checked');
+
             correct = selected &&
                 selected.value === question.dataset.correct;
+
         } else if (textInput) {
-            const answer = textInput.value.trim().toLowerCase();
+
+            const answer = textInput.value
+                .trim()
+                .toLowerCase()
+                .replace(/[.,!?;:]/g, '');
+
             correct = answer === question.dataset.answer;
+
         }
 
         if (correct) {
+
             score++;
+
             feedback.textContent = 'Верно!';
             feedback.classList.add('correct');
+
         } else {
+
             feedback.textContent = 'Неверно. Попробуйте ещё раз.';
             feedback.classList.add('incorrect');
+
         }
+
     });
 
     exerciseScores[id] = score;
 
-    document.getElementById('result' + id.slice(-1)).textContent =
-        'Результат: ' + score + ' из ' + total;
+    const resultNumber = id.replace('exercise', '');
+
+    document.getElementById('result' + resultNumber).textContent =
+        'Результат: ' + score + ' из ' + exerciseTotals[id];
 
     updateFinalScore();
+
 }
 
 
-// Общий результат
+// =====================================
+// 5. FINAL SCORE
+// =====================================
 
 function updateFinalScore() {
-    const total = 18;
+
+    const total = 17;
 
     const current = Object.values(exerciseScores)
         .reduce((sum, value) => sum + value, 0);
@@ -897,29 +1240,52 @@ function updateFinalScore() {
     const completed = Object.keys(exerciseScores).length;
 
     const result = document.getElementById('finalResult');
+
     result.classList.add('show');
 
     document.getElementById('finalScore').textContent =
         current + ' / ' + total;
 
-    document.getElementById('finalMessage').textContent =
-        completed === 4
-        ? (current >= 16
-            ? 'Отличная работа! Вы прекрасно поняли текст.'
-            : current >= 11
-            ? 'Хороший результат! Есть несколько моментов для повторения.'
-            : 'Продолжайте практиковаться. Повторите текст и попробуйте ещё раз.')
-        : 'Выполнено упражнений: ' + completed + ' из 4.';
+    let message = '';
+
+    if (completed < 4) {
+
+        message = 'Выполнено упражнений: ' + completed + ' из 4.';
+
+    } else if (current >= 15) {
+
+        message = 'Отличная работа! Вы прекрасно поняли текст.';
+
+    } else if (current >= 11) {
+
+        message = 'Хороший результат! Есть несколько моментов для повторения.';
+
+    } else {
+
+        message = 'Продолжайте практиковаться. Повторите текст и попробуйте ещё раз.';
+
+    }
+
+    document.getElementById('finalMessage').textContent = message;
 
     if (completed === 4) {
-        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        result.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
     }
+
 }
 
 
-// Сброс результатов
+// =====================================
+// 6. RESET ALL EXERCISES
+// =====================================
 
 function resetExercises() {
+
     document.querySelectorAll('input[type="radio"]')
         .forEach(input => input.checked = false);
 
@@ -927,22 +1293,34 @@ function resetExercises() {
         .forEach(input => input.value = '');
 
     document.querySelectorAll('.feedback')
-        .forEach(el => {
-            el.textContent = '';
-            el.className = 'feedback';
+        .forEach(element => {
+
+            element.textContent = '';
+            element.className = 'feedback';
+
         });
 
-    document.querySelectorAll('[id^="result"]')
-        .forEach(el => el.textContent = '');
+    document.querySelectorAll('.exercise-result')
+        .forEach(element => element.textContent = '');
 
     Object.keys(exerciseScores).forEach(key => {
         delete exerciseScores[key];
     });
 
-    document.getElementById('finalResult').classList.remove('show');
+    document.getElementById('finalResult')
+        .classList.remove('show');
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
 }
+
+</script>
+
+</body>
+</html>
 
 </script>
 
